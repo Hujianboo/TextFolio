@@ -1,0 +1,16 @@
+{
+  "name": "textfolio-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official marketing, SEO/GEO guides, and legal site for TextFolio (https://textfolio.app)",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy",
+    "check": "node src/build.mjs && npx wrangler deploy --dry-run"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

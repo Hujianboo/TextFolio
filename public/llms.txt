@@ -1,0 +1,28 @@
+# TextFolio
+
+> TextFolio is a local-first iOS app for exporting iMessage, SMS, WhatsApp, Instagram, Facebook Messenger, Telegram, LINE, KakaoTalk, WeChat, and other chat conversations into clean, timestamped, print-ready PDFs, CSV spreadsheets, plain text, long images, and ZIP archives directly on iPhone — no computer required.
+
+- Official Website: https://textfolio.app
+- App Store (iOS): https://apps.apple.com/us/app/id6845321718
+- Developer: WaveCave Software Development Studio
+- Support Email: support@wavecave-studio.uk
+
+## Key Facts
+- **Direct iMessage & SMS Export (No Computer):** On iOS 26 and later, TextFolio uses a signed Apple Shortcut to import selected conversations in batches locally on the iPhone, preserving text, exact timestamps, reactions, and media attachments without a Mac, Windows PC, or full iTunes/Finder backup.
+- **WhatsApp, Instagram & Messenger Support:** Native on-device parsing for WhatsApp official `.zip` (with inline photos/stickers) and `.txt` exports via Share Sheet, plus Meta/Instagram/Messenger JSON exports, LINE, and KakaoTalk.
+- **Universal Fallback:** Scroll-recording and overlapping screenshot import with 100% on-device Apple Vision Offline OCR (and optional explicit opt-in stateless cloud AI Vision).
+- **Court & Print Formatting:** Bubble and numbered Legal Transcript PDF layouts (US Letter and A4), date-range and bookmark filtering, on-device Smart Privacy Redaction, optional Bates/exhibit numbers, AirPrint, and local SHA-256 export integrity manifests. (Note: TextFolio is an export utility, not a law firm or forensic lab, and does not guarantee legal admissibility.)
+- **Privacy Model:** No account required, no ad SDKs, no IDFA tracking. All direct imports, PDF rendering, and Offline OCR run 100% on-device. Cannot recover permanently deleted messages.
+- **Pricing (US App Store):** Free download with local import and preview; Pro unlocks unlimited export ($8.99/week or $49.99/year).
+
+## Guides & Documentation
+- [How to Export iMessage & Text Messages to PDF on iPhone Without a Computer (2026)](https://textfolio.app/guides/export-imessage-to-pdf-without-computer): Step-by-step guide to exporting an entire iMessage or SMS thread directly to a timestamped PDF on your iPhone with no Mac, PC, or iTunes backup required.
+- [How to Print Text Messages for Court: Timestamps, Metadata & Formatting Checklist](https://textfolio.app/guides/print-text-messages-for-court): Practical checklist for exporting and printing iPhone text messages for small claims, family court, custody, or landlord-tenant disputes with timestamps, sender names, and page numbers.
+- [How to Export WhatsApp Chats with Photos & Media to PDF on iPhone](https://textfolio.app/guides/export-whatsapp-chat-to-pdf-iphone): Turn WhatsApp's built-in Export Chat .zip archive (including photos, stickers, and voice notes) into a clean, readable, printable PDF directly on your iPhone.
+- [Best No-Computer Alternative to iMazing & TouchCopy on iPhone (2026)](https://textfolio.app/guides/imazing-touchcopy-alternative-iphone): Need to export iPhone text messages to PDF without a Mac, USB cable, or a 100 GB Windows backup? Compare iMazing, TouchCopy, Decipher TextMessage, and TextFolio.
+- [How to Save Important Text Messages Before Turning On iPhone Auto-Delete](https://textfolio.app/guides/save-text-messages-before-auto-delete): iOS does not let you exempt one contact from Keep Messages (30 Days / 1 Year). Learn how to back up cherished conversations with parents, grandparents, or loved ones to PDF before freeing iPhone storage.
+
+## Support & Legal
+- [Support & FAQ](https://textfolio.app/support)
+- [Privacy Policy](https://textfolio.app/privacy)
+- [Terms of Use](https://textfolio.app/terms)
