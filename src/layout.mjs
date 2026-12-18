@@ -1,6 +1,6 @@
 export const SITE = {
   name: "TextFolio",
-  fullTitle: "TextFolio — Export iPhone Texts & Chats to Print-Ready PDFs",
+  fullTitle: "TextFolio — Export iPhone Texts & Chats to PDF",
   url: "https://textfolio.app",
   appStoreUrl: "https://apps.apple.com/us/app/id6845321718",
   appId: "6845321718",
@@ -44,13 +44,12 @@ export function renderPage({
   const footerCtaHtml = showFooterCta
     ? `
       <div class="footer-cta">
-        <div>
-          <h2>Turn messy chats into clean PDFs.</h2>
-          <p>Download TextFolio for iPhone, import your conversation locally, and inspect every page before exporting.</p>
-        </div>
-        <a class="btn btn-white" href="${SITE.appStoreUrl}" target="_blank" rel="noopener">
+        <img class="footer-cta-icon" src="/assets/apple-touch-icon.png" alt="TextFolio app icon" width="60" height="60">
+        <h2>Export your conversations cleanly.</h2>
+        <p>Download TextFolio for iPhone, import locally in minutes, and preview your chat before exporting.</p>
+        <a class="btn btn-primary" href="${SITE.appStoreUrl}" target="_blank" rel="noopener">
           ${APPLE_SVG}
-          <span>Download on the App Store</span>
+          <span>Download for iPhone</span>
         </a>
       </div>`
     : "";
@@ -80,10 +79,6 @@ export function renderPage({
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${SITE.url}/assets/og-image.jpg">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <link rel="icon" type="image/png" href="/assets/favicon-64.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
@@ -91,19 +86,18 @@ export function renderPage({
 </head>
 <body>
   <header class="site-header">
-    <div class="nav-pill">
+    <div class="container nav-inner">
       <a class="brand" href="/">
-        <img class="brand-icon" src="/assets/apple-touch-icon.png" alt="TextFolio app icon" width="30" height="30">
+        <img class="brand-icon" src="/assets/apple-touch-icon.png" alt="TextFolio" width="28" height="28">
         <span>TextFolio</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="/#features" class="hide-sm">Features</a>
-        <a href="/#how-it-works" class="hide-sm">How It Works</a>
+        <a href="/#how-it-works" class="hide-sm">How it works</a>
+        <a href="/#formats" class="hide-sm">Formats</a>
         <a href="/guides"${navActive === "guides" ? ' aria-current="page"' : ""}>Guides</a>
         <a href="/#pricing" class="hide-sm">Pricing</a>
         <a href="/support"${navActive === "support" ? ' aria-current="page"' : ""}>Support</a>
         <a class="nav-cta" href="${SITE.appStoreUrl}" target="_blank" rel="noopener">
-          ${APPLE_SVG}
           <span>Download</span>
         </a>
       </nav>
@@ -119,14 +113,14 @@ ${body}
       ${footerCtaHtml}
       <div class="footer-grid">
         <div class="footer-col">
-          <a class="brand footer-brand" href="/">
-            <img class="brand-icon" src="/assets/apple-touch-icon.png" alt="TextFolio" width="28" height="28">
+          <a class="brand" href="/" style="margin-bottom:12px;">
+            <img class="brand-icon" src="/assets/apple-touch-icon.png" alt="TextFolio" width="26" height="26">
             <span>TextFolio</span>
           </a>
-          <p style="margin:0 0 12px;max-width:290px;line-height:1.6;">
-            Local-first iOS app for turning iMessage, SMS, WhatsApp, Instagram, Messenger, and Telegram chats into print-ready PDFs, CSVs, and archives.
+          <p style="margin:0 0 10px;max-width:270px;line-height:1.55;">
+            Local-first iOS app for turning iMessage, SMS, WhatsApp, Instagram, Messenger, and Telegram chats into clean PDFs, CSVs, and archives.
           </p>
-          <p style="margin:0;font-size:12.5px;color:rgba(255,255,255,0.45);">
+          <p style="margin:0;font-size:12.5px;color:var(--ink-muted);">
             Built by ${SITE.developer}.
           </p>
         </div>
@@ -134,10 +128,10 @@ ${body}
         <div class="footer-col">
           <h4>Product</h4>
           <ul>
-            <li><a href="/#features">Inside TextFolio</a></li>
-            <li><a href="/#legal-export">Legal &amp; PDF Studio</a></li>
-            <li><a href="/#privacy-first">Local-First Privacy</a></li>
-            <li><a href="/#compare">Compare Methods</a></li>
+            <li><a href="/#how-it-works">How it works</a></li>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#formats">Export formats</a></li>
+            <li><a href="/#compare">Compare methods</a></li>
             <li><a href="/#pricing">Pricing</a></li>
             <li><a href="${SITE.appStoreUrl}" target="_blank" rel="noopener">App Store (iOS)</a></li>
           </ul>
@@ -171,8 +165,6 @@ ${body}
         <span>&copy; 2026 ${SITE.developer}. All rights reserved.</span>
         <span>Not affiliated with Apple Inc., Meta Platforms, WhatsApp LLC, or Telegram.</span>
       </div>
-
-      <div class="footer-watermark" aria-hidden="true">TextFolio</div>
     </div>
   </footer>
   ${extraScripts}

@@ -517,9 +517,9 @@ export function renderGuidePage(guide) {
             <h3>Try TextFolio on your iPhone</h3>
             <p>Import and preview your chats for free — on-device, no account required. Unlock unlimited PDF, CSV, TXT, ZIP &amp; AirPrint export when you&rsquo;re ready.</p>
           </div>
-          <a class="btn btn-dark" href="${SITE.appStoreUrl}" target="_blank" rel="noopener">
+          <a class="btn btn-primary" href="${SITE.appStoreUrl}" target="_blank" rel="noopener">
             ${APPLE_SVG}
-            <span>Download on App Store</span>
+            <span>Download for iPhone</span>
           </a>
         </div>
 

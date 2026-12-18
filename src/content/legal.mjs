@@ -59,14 +59,14 @@ export function getSupportPage() {
           <div class="card">
             <h3>Email Support</h3>
             <p style="margin-bottom:16px;">Questions about iMessage Shortcuts, WhatsApp exports, PDF formatting, or a bug? Email us directly and include your iOS version.</p>
-            <a class="btn btn-dark" href="mailto:${SITE.supportEmail}?subject=TextFolio%20Support">Email ${SITE.supportEmail}</a>
+            <a class="btn btn-primary" href="mailto:${SITE.supportEmail}?subject=TextFolio%20Support">Email ${SITE.supportEmail}</a>
           </div>
           <div class="card">
             <h3>Billing &amp; Subscriptions</h3>
             <p style="margin-bottom:16px;">Subscriptions and refunds are handled exclusively by Apple via your Apple Account.</p>
-            <div class="btn-row">
-              <a class="btn btn-secondary" href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">Manage Subscriptions</a>
-              <a class="btn btn-secondary" href="https://reportaproblem.apple.com" target="_blank" rel="noopener">Apple Refunds</a>
+            <div class="btn-row" style="gap:10px;">
+              <a class="btn btn-soft" href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">Manage Subscriptions</a>
+              <a class="btn btn-soft" href="https://reportaproblem.apple.com" target="_blank" rel="noopener">Apple Refunds</a>
             </div>
           </div>
         </div>
@@ -107,9 +107,9 @@ export function getSupportPage() {
             <h3>Need the latest version of TextFolio?</h3>
             <p>Update on the App Store to get the newest iMessage Shortcut engine and WhatsApp media improvements.</p>
           </div>
-          <a class="btn btn-dark" href="${SITE.appStoreUrl}" target="_blank" rel="noopener">
+          <a class="btn btn-primary" href="${SITE.appStoreUrl}" target="_blank" rel="noopener">
             ${APPLE_SVG}
-            <span>Open App Store</span>
+            <span>Download for iPhone</span>
           </a>
         </div>
       </div>
