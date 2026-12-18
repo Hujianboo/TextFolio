@@ -300,7 +300,6 @@ export function getPrivacyPage() {
     description:
       "TextFolio Privacy Policy: local-first iOS chat exporter with no account required, no tracking, hardware sandbox encryption, and optional opt-in stateless AI Vision.",
     path: "/privacy",
-    showFooterCta: false,
     body,
   };
 }
@@ -465,7 +464,6 @@ export function getTermsPage() {
     description:
       "TextFolio Terms of Service: legal/evidentiary disclaimer, authorized use, Apple App Store subscription terms, mandatory disclosures, and trademark notices.",
     path: "/terms",
-    showFooterCta: false,
     body,
   };
 }
@@ -644,7 +642,6 @@ export function getPrivacyZhPage() {
       "TextFolio 隐私政策：本地优先的 iOS 聊天记录导出工具，无需注册账号，不追踪广告数据，支持本地离线 OCR 与可选无状态云端 AI 识别。",
     path: "/zh/privacy",
     lang: "zh-CN",
-    showFooterCta: false,
     body,
   };
 }
@@ -810,7 +807,6 @@ export function getTermsZhPage() {
       "TextFolio 使用条款：法律与证据免责声明、合法授权、OCR/AI 准确性说明、Apple App Store 订阅与退款规则及强制披露条款。",
     path: "/zh/terms",
     lang: "zh-CN",
-    showFooterCta: false,
     body,
   };
 }

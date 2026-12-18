@@ -46,7 +46,6 @@ export function renderPage({
   schemas = [],
   noindex = false,
   lang = "en",
-  showFooterCta = true,
   extraScripts = "",
 }) {
   const isHome = path === "/";
@@ -57,22 +56,6 @@ export function renderPage({
         `<script type="application/ld+json">${JSON.stringify(schema)}</script>`
     )
     .join("\n  ");
-
-  const closingCtaHtml = showFooterCta
-    ? `
-  <section id="download" class="closing-cta">
-    <div class="container">
-      <img class="closing-cta-icon" src="/assets/apple-touch-icon.png" alt="TextFolio app icon" width="64" height="64">
-      <div class="closing-pill">Local-first &middot; Free import &amp; preview &middot; iPhone</div>
-      <h2>Start exporting your messages</h2>
-      <p>Download TextFolio for iPhone, import your conversation locally in minutes, and inspect every page before exporting.</p>
-      <a class="btn btn-white" href="${SITE.appStoreUrl}" target="_blank" rel="noopener">
-        ${APPLE_SVG}
-        <span>Download for iPhone</span>
-      </a>
-    </div>
-  </section>`
-    : "";
 
   return `<!DOCTYPE html>
 <html lang="${escapeHtml(lang)}">
@@ -127,7 +110,7 @@ export function renderPage({
   <main>
 ${body}
   </main>
-${closingCtaHtml}
+
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">

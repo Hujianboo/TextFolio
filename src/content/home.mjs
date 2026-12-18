@@ -924,7 +924,6 @@ export function get404Page() {
     description: "The requested page could not be found on TextFolio.",
     path: "/404",
     noindex: true,
-    showFooterCta: false,
     body,
   };
 }
