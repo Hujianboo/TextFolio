@@ -289,28 +289,6 @@ export function getHomePage() {
       </div>
     </section>
 
-    <section class="trust-band" aria-label="Core privacy and platform highlights">
-      <div class="container">
-        <div class="trust-tiles">
-          <div class="trust-tile">
-            <div class="trust-badge-icon">${ICONS.shield}</div>
-            <h3>Local-First Privacy</h3>
-            <p>100% on-device modes &middot; No account or ad trackers</p>
-          </div>
-          <div class="trust-tile">
-            <div class="trust-badge-icon">${ICONS.chat}</div>
-            <h3>Direct on iPhone</h3>
-            <p>iOS 26+ Apple Shortcut &middot; WhatsApp .zip &amp; media</p>
-          </div>
-          <div class="trust-tile">
-            <div class="trust-badge-icon">${ICONS.doc}</div>
-            <h3>Court &amp; Print Ready</h3>
-            <p>US Letter / A4 &middot; Smart Redaction &middot; SHA&#8209;256</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section id="how-it-works" class="section">
       <div class="container">
         <div class="section-head">
@@ -333,45 +311,24 @@ export function getHomePage() {
             </div>
           </div>
 
-          <div class="bento-card">
-            <div class="bento-art" aria-hidden="true">
-              <div class="import-flow">
-                <div class="flow-chip">${ICONS.chat}</div>
-                <span class="flow-arrow">${ICONS.arrowRight}</span>
-                <div class="flow-chip app-mid">
-                  <img src="/assets/apple-touch-icon.png" alt="" width="64" height="64">
-                </div>
-                <span class="flow-arrow">${ICONS.arrowRight}</span>
-                <div class="flow-chip">${ICONS.doc}</div>
-              </div>
+          <div class="bento-card media-card">
+            <div class="bento-media blend-light">
+              <img src="/assets/art-import-flow.jpg" alt="Chat bubbles seamlessly converting through TextFolio into paginated documents and spreadsheets" width="960" height="540" loading="lazy">
             </div>
-            <h3>TextFolio imports it</h3>
-            <p>Straight from iMessage (iOS 26+ Shortcut) or a WhatsApp <code>.zip</code> export: every message with timestamps and senders, in order.</p>
+            <div class="bento-copy">
+              <h3>TextFolio imports it</h3>
+              <p>Straight from iMessage (iOS 26+ Shortcut) or a WhatsApp <code>.zip</code> export: every message with timestamps and senders, in order.</p>
+            </div>
           </div>
 
-          <div class="bento-card">
-            <div class="bento-art" aria-hidden="true">
-              <div class="doc-icons-row">
-                <div class="doc-tile">
-                  <div class="doc-lines"><span></span><span></span><span></span></div>
-                  <span class="doc-ext pdf">PDF</span>
-                </div>
-                <div class="doc-tile">
-                  <div class="doc-lines"><span></span><span></span><span></span></div>
-                  <span class="doc-ext csv">CSV</span>
-                </div>
-                <div class="doc-tile">
-                  <div class="doc-lines"><span></span><span></span><span></span></div>
-                  <span class="doc-ext txt">TXT</span>
-                </div>
-                <div class="doc-tile">
-                  <div class="doc-lines"><span></span><span></span><span></span></div>
-                  <span class="doc-ext zip">ZIP</span>
-                </div>
-              </div>
+          <div class="bento-card media-card">
+            <div class="bento-media">
+              <img src="/assets/art-export-formats.jpg" alt="Exported PDF document and CSV spreadsheet files" width="960" height="540" loading="lazy">
             </div>
-            <h3>Export as PDF or Excel</h3>
-            <p>Download your messages as a formatted PDF for court, a CSV spreadsheet for sorting, plain text, long PNG, or print via AirPrint.</p>
+            <div class="bento-copy">
+              <h3>Export as PDF or Excel</h3>
+              <p>Download your messages as a formatted PDF for court, a CSV spreadsheet for sorting, plain text, long PNG, or print via AirPrint.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -385,70 +342,44 @@ export function getHomePage() {
         </div>
 
         <div class="grid-2">
-          <div class="bento-card">
-            <div class="bento-art">
-              <div class="app-ribbon">
-                <span class="app-pill-badge"><span class="app-dot" style="background:#34c759;"></span>iMessage &amp; SMS</span>
-                <span class="app-pill-badge"><span class="app-dot" style="background:#25d366;"></span>WhatsApp</span>
-                <span class="app-pill-badge"><span class="app-dot" style="background:#e1306c;"></span>Instagram</span>
-                <span class="app-pill-badge"><span class="app-dot" style="background:#0084ff;"></span>Messenger</span>
-                <span class="app-pill-badge"><span class="app-dot" style="background:#2aabee;"></span>Telegram</span>
-                <span class="app-pill-badge"><span class="app-dot" style="background:#06c755;"></span>LINE</span>
-                <span class="app-pill-badge"><span class="app-dot" style="background:#1e1e1e;"></span>WeChat &amp; More</span>
-              </div>
+          <div class="bento-card media-card">
+            <div class="bento-media">
+              <img src="/assets/art-any-app.jpg" alt="Glossy iOS app icons representing Telegram, iMessage, Instagram, Messenger, WhatsApp, and Signal" width="960" height="540" loading="lazy">
             </div>
-            <h3>Works with any app</h3>
-            <p>Your conversations aren&rsquo;t stuck in one app. Export from iMessage, WhatsApp, Messenger, Instagram DMs, Telegram, Signal, and more.</p>
+            <div class="bento-copy">
+              <h3>Works with any app</h3>
+              <p>Your conversations aren&rsquo;t stuck in one app. Export from iMessage, WhatsApp, Messenger, Instagram DMs, Telegram, Signal, and more.</p>
+            </div>
           </div>
 
-          <div class="bento-card">
-            <div class="bento-art">
-              <div class="controls-preview" aria-label="TextFolio export privacy controls">
-                <div class="ctrl-row">
-                  <span>Bookmarked Only</span>
-                  <span class="ios-switch off" aria-hidden="true"></span>
-                </div>
-                <div class="ctrl-row">
-                  <span>Filter by Date Range</span>
-                  <span class="ios-switch" aria-hidden="true"></span>
-                </div>
-                <div class="ctrl-row">
-                  <span>Hide Names</span>
-                  <span class="ios-switch off" aria-hidden="true"></span>
-                </div>
-                <div class="ctrl-row">
-                  <span>Smart Redaction</span>
-                  <span class="ios-switch" aria-hidden="true"></span>
-                </div>
-              </div>
+          <div class="bento-card media-card">
+            <div class="bento-media">
+              <img src="/assets/art-redaction-print.jpg" alt="Document with on-device redaction bars, privacy switches, and wireless AirPrint" width="960" height="540" loading="lazy">
             </div>
-            <h3>Granular privacy &amp; date controls</h3>
-            <p>Narrow multi-year threads to exact dates, export only bookmarked texts, hide names, or automatically redact phone numbers on-device.</p>
+            <div class="bento-copy">
+              <h3>Redact, filter &amp; print on iPhone</h3>
+              <p>Narrow multi-year threads to exact dates, export only bookmarked texts, mask phone numbers on-device, or print directly via AirPrint.</p>
+            </div>
           </div>
 
-          <div class="bento-card">
-            <div class="bento-art">
-              <div class="court-pills">
-                <span class="court-pill">${ICONS.clock} Timestamps</span>
-                <span class="court-pill">${ICONS.hash} Bates #0001</span>
-                <span class="court-pill">${ICONS.eyeOff} Smart Redaction</span>
-                <span class="court-pill">${ICONS.shield} Local SHA&#8209;256</span>
-              </div>
+          <div class="bento-card media-card">
+            <div class="bento-media">
+              <img src="/assets/art-court-records.jpg" alt="Court-ready chat transcript and spreadsheet documents with gavel, timestamp, and verification shield" width="960" height="540" loading="lazy">
             </div>
-            <h3>Court-friendly exports</h3>
-            <p>Get a clean, readable record with sender names, timestamps, message order, optional Bates numbers, and local SHA&#8209;256 verification.</p>
+            <div class="bento-copy">
+              <h3>Court-friendly exports</h3>
+              <p>Get a clean, readable record with sender names, timestamps, message order, optional Bates numbers, and local SHA&#8209;256 verification.</p>
+            </div>
           </div>
 
-          <div class="bento-card">
-            <div class="bento-art">
-              <div class="court-pills">
-                <span class="court-pill">${ICONS.lock} Face ID Lock</span>
-                <span class="court-pill">${ICONS.phone} 100% On-Device</span>
-                <span class="court-pill">${ICONS.shield} Zero Trackers</span>
-              </div>
+          <div class="bento-card media-card">
+            <div class="bento-media">
+              <img src="/assets/art-privacy-vault.jpg" alt="iPhone protected by translucent sapphire-blue glass shield and padlock representing local-first encryption" width="960" height="540" loading="lazy">
             </div>
-            <h3>Private by architecture</h3>
-            <p>Stored inside iOS&rsquo;s hardware-encrypted sandbox (<code>FileProtectionType.complete</code>). Direct imports and Offline OCR stay on-device; optional AI Vision is strictly opt-in.</p>
+            <div class="bento-copy">
+              <h3>Private by architecture</h3>
+              <p>Stored inside iOS&rsquo;s hardware-encrypted sandbox (<code>FileProtectionType.complete</code>). Direct imports and Offline OCR stay on-device; optional AI Vision is strictly opt-in.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -579,6 +510,10 @@ export function getHomePage() {
         <div class="section-head">
           <h2>When the conversation matters</h2>
           <p>Turn important conversations into clear, organized records for court, custody cases, workplace issues, or your own files. No complicated desktop software required.</p>
+        </div>
+
+        <div class="matter-banner">
+          <img src="/assets/art-record-desk.jpg" alt="Minimalist official record desk with dual microphones" width="1200" height="465" loading="lazy">
         </div>
 
         <div class="cases-grid">

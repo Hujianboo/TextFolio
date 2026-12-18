@@ -819,10 +819,68 @@ body.is-home .site-header {
   text-align: center;
 }
 
+/* ==========================================================================
+   Visual Bento Card Media (Full-bleed Seamless Nano Banana Studio Art)
+   ========================================================================== */
+.bento-card.media-card {
+  padding: 0;
+  justify-content: flex-start;
+}
+
+.bento-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--card);
+}
+
+.bento-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bento-media.blend-light img {
+  mix-blend-mode: multiply;
+}
+
+.bento-media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(249, 249, 249, 0) 0%, #f9f9f9 100%);
+  pointer-events: none;
+}
+
+.bento-copy {
+  padding: 8px 28px 30px;
+}
+
 .bento-card.tall {
   grid-row: span 2;
-  padding-bottom: 0;
+  padding: 32px 28px 0;
   justify-content: space-between;
+}
+
+/* Wide Architectural Desk Illustration Banner */
+.matter-banner {
+  position: relative;
+  max-width: 780px;
+  margin: -18px auto 34px;
+  overflow: hidden;
+}
+
+.matter-banner img {
+  width: 100%;
+  aspect-ratio: 16 / 6.2;
+  object-fit: cover;
+  object-position: center 62%;
+  display: block;
+  -webkit-mask-image: radial-gradient(ellipse 86% 82% at 50% 56%, #000 56%, transparent 100%);
+  mask-image: radial-gradient(ellipse 86% 82% at 50% 56%, #000 56%, transparent 100%);
 }
 
 .bento-card h3 {
