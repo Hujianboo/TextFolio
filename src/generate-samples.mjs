@@ -579,20 +579,6 @@ function buildTranscriptHtml() {
   }
   .tr-att strong { color: #141414; }
   .tr-att span { font-size: 7.2pt; color: #71717a; }
-  .verify-box {
-    margin-top: 18pt;
-    padding: 10pt 12pt;
-    border-radius: 6pt;
-    background: #f4fbf6;
-    border: 0.6pt solid #bbf7d0;
-    font-size: 8pt;
-    line-height: 13pt;
-    color: #166534;
-  }
-  .verify-box code {
-    font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: 7.5pt;
-  }
 </style>
 </head>
 <body>
@@ -643,12 +629,6 @@ function buildTranscriptHtml() {
     </div>
 
     ${renderRows(page2Msgs)}
-
-    <div class="verify-box">
-      <strong>Local Export Integrity Manifest (On-Device SHA-256)</strong><br>
-      Digest: <code>8f4a9d21c6b0e57a14f83d92ab07e6c459210b3a4f78d912c0e3a51b9d72c91e</code><br>
-      Note: Computed locally on iPhone at export time to detect post-export file modification. Preserve original device records for formal legal authentication.
-    </div>
 
     <footer class="doc-footer">
       <span class="f-left">TF-8F4AC91E</span>
