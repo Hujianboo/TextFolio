@@ -152,7 +152,7 @@ export function getHomePage() {
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <img class="hero-app-icon" src="/assets/apple-touch-icon.png" alt="TextFolio iOS app icon" width="76" height="76">
+          <img class="hero-app-icon" src="/assets/apple-touch-icon.png" alt="TextFolio iOS app icon" width="80" height="80">
 
           <div class="hero-apps-line">
             <span class="mini-app-stack" aria-hidden="true">
@@ -162,22 +162,22 @@ export function getHomePage() {
               <span class="mini-app msgr">${ICONS.miniBolt}</span>
               <span class="mini-app-plus">+6</span>
             </span>
-            <span>For iMessage, WhatsApp, Instagram &amp; more</span>
+            <span>For iMessage, WhatsApp, Messenger &amp; more</span>
           </div>
 
-          <h1>Export iPhone texts to PDF</h1>
-          <p class="hero-lead">Turn any chat into a clean, print-ready PDF — photos included.</p>
+          <h1>Export iPhone messages to PDF</h1>
+          <p class="hero-lead">Turn any chat into a clean PDF, photos included.</p>
 
           <ul class="hero-points">
             <li>${ICONS.phone}<span>Straight from your iPhone. No computer needed.</span></li>
-            <li>${ICONS.clock}<span>Every message in order, with exact dates and times.</span></li>
-            <li>${ICONS.lock}<span>Local-first — your conversations stay on your device.</span></li>
+            <li>${ICONS.clock}<span>Every message in order, with who sent it, the date and the time.</span></li>
+            <li>${ICONS.lock}<span>Local-first — your chat data stays on your device.</span></li>
           </ul>
 
           <div class="btn-row">
-            <a class="btn btn-primary" href="${SITE.appStoreUrl}" target="_blank" rel="noopener">
+            <a class="btn btn-hero" href="${SITE.appStoreUrl}" target="_blank" rel="noopener">
               ${APPLE_SVG}
-              <span>Download for iPhone</span>
+              <span>Download For iPhone</span>
             </a>
             <a class="btn-link" href="#formats">
               ${ICONS.arrowDown}
@@ -197,81 +197,86 @@ export function getHomePage() {
         <div class="hero-visual">
           <div class="pdf-stack-wrap">
             <div class="pdf-halo" aria-hidden="true"></div>
-            <div class="pdf-stack" aria-label="Stacked US Letter PDF previews exported by TextFolio">
+            <div class="pdf-stack" aria-label="Three stacked US Letter PDF pages exported by TextFolio">
               <!-- Back Sheet 3: Continuation Page -->
               <div class="paper-page" data-n="3" aria-hidden="true">
-                <div class="paper-head">
-                  <strong>Messages exported from: Alex</strong><br>
-                  With: Hannah Patel &middot; Unit 4B Move-Out<br>
-                  Page 2 &middot; <span class="paper-brand">TextFolio for iPhone</span>
-                </div>
-                <div class="paper-date">Friday, October 30, 2026</div>
-                <div class="paper-bubbles">
-                  <div class="p-msg out">
-                    <span class="p-who">Alex &middot; Oct 30, 2026, 10:12 AM</span>
-                    <div class="p-bubble">Keys and fobs are inside the lockbox.</div>
+                <div class="tf-paper-inner">
+                  <div class="tf-p-head">
+                    <p><b>Messages exported from: Alex</b></p>
+                    <p>With: Hannah Patel (+1 415-555-0194)</p>
+                    <p class="tf-p-gen">Page 2 &middot; <span class="tf-p-brand">TextFolio for iPhone</span></p>
                   </div>
-                  <div class="p-msg in">
-                    <span class="p-who">Hannah Patel &middot; Oct 30, 2026, 11:42 AM</span>
-                    <div class="p-bubble">Walkthrough complete — full $2,400 deposit refunded.</div>
+                  <div class="tf-p-day">Friday, October 30, 2026</div>
+                  <div class="tf-p-msg" data-side="out">
+                    <span class="tf-p-meta"><b>Alex</b> &middot; Oct 30, 2026, 10:12 AM</span>
+                    <div class="tf-p-bubble">Keys and fobs are inside the lockbox.</div>
                   </div>
-                  <div class="p-msg out">
-                    <span class="p-who">Alex &middot; Oct 30, 2026, 11:45 AM</span>
-                    <div class="p-bubble">Thank you! Received the confirmation email.</div>
+                  <div class="tf-p-msg" data-side="in">
+                    <span class="tf-p-meta"><b>Hannah Patel</b> &middot; Oct 30, 2026, 11:42 AM</span>
+                    <div class="tf-p-bubble">Walkthrough complete — full $2,400 deposit refunded.</div>
+                  </div>
+                  <div class="tf-p-msg" data-side="out">
+                    <span class="tf-p-meta"><b>Alex</b> &middot; Oct 30, 2026, 11:45 AM</span>
+                    <div class="tf-p-bubble">Thank you! Received the bank confirmation email.</div>
                   </div>
                 </div>
               </div>
 
-              <!-- Middle Sheet 2: Legal Transcript -->
+              <!-- Middle Sheet 2: Numbered Legal Transcript -->
               <div class="paper-page" data-n="2" aria-hidden="true">
-                <div class="paper-head">
-                  <strong>LEGAL TRANSCRIPT &middot; EXHIBIT A</strong><br>
-                  Hannah Patel &middot; iMessage &middot; SHA-256 Verified<br>
-                  <span class="paper-brand">BATES #0001</span>
-                </div>
-                <div class="transcript-rows">
-                  <div class="t-row">
-                    <div class="t-row-top"><strong>#001 Alex</strong><span>Sep 18, 9:30 AM</span></div>
-                    <p class="t-row-text">Sending 30-day notice for Unit 4B — move-out October 30.</p>
+                <div class="tf-paper-inner">
+                  <div class="tf-p-head">
+                    <p><b>LEGAL TRANSCRIPT &middot; EXHIBIT A</b></p>
+                    <p>Hannah Patel &middot; Unit 4B Move-Out</p>
+                    <p class="tf-p-gen"><span class="tf-p-brand">BATES #0001</span> &middot; Local SHA&#8209;256</p>
                   </div>
-                  <div class="t-row">
-                    <div class="t-row-top"><strong>#002 Hannah</strong><span>Sep 18, 9:44 AM</span></div>
-                    <p class="t-row-text">Received! Final walkthrough Oct 30 at 10:00 AM.</p>
-                  </div>
-                  <div class="t-row redacted-row">
-                    <div class="t-row-top"><strong>#003 Alex</strong><span>Oct 14, 2:19 PM</span></div>
-                    <p class="t-row-text">Account <span class="mask-bar">•••• 4821</span> &middot; Phone <span class="mask-bar">(415) 555-0194</span></p>
+                  <div class="tf-tr-list">
+                    <div class="tf-tr-row">
+                      <div class="tf-tr-top"><b>#001 Alex</b><span>Sep 18, 9:30 AM</span></div>
+                      <p class="tf-tr-text">Sending 30-day notice for Unit 4B — move-out October 30.</p>
+                    </div>
+                    <div class="tf-tr-row">
+                      <div class="tf-tr-top"><b>#002 Hannah Patel</b><span>Sep 18, 9:44 AM</span></div>
+                      <p class="tf-tr-text">Received! Final walkthrough confirmed Oct 30 at 10:00 AM.</p>
+                    </div>
+                    <div class="tf-tr-row is-redacted">
+                      <div class="tf-tr-top"><b>#003 Alex</b><span>Oct 14, 2:19 PM</span></div>
+                      <p class="tf-tr-text">Account <span class="mask-bar">•••• 4821</span> &middot; Phone <span class="mask-bar">(415) 555-0194</span></p>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Front Hero Sheet 1: Bubble PDF with Real Inline Photo -->
+              <!-- Front Hero Sheet 1: Print-Scale Chat Bubble PDF with Real Inline Photo -->
               <div class="paper-page" data-n="1">
-                <div class="paper-head">
-                  <strong>Messages exported from: Alex</strong><br>
-                  With: Hannah Patel (+1 415-555-0194)<br>
-                  PDF generated on Dec 18, 2026 using <span class="paper-brand">TextFolio for iPhone</span>
-                </div>
-                <div class="paper-date">Friday, September 18, 2026</div>
-                <div class="paper-bubbles">
-                  <div class="p-msg out">
-                    <span class="p-who">Alex &middot; Sep 18, 2026, 9:30 AM</span>
-                    <div class="p-bubble">Hi Hannah, sending my 30-day notice for Unit 4B — move-out date is October 30.</div>
+                <div class="tf-paper-inner">
+                  <div class="tf-p-head">
+                    <p><b>Messages exported from: Alex</b></p>
+                    <p>With: Hannah Patel (+1 415-555-0194)</p>
+                    <p class="tf-p-gen">PDF generated on Dec 18, 2026 using <span class="tf-p-brand">TextFolio for iPhone</span></p>
                   </div>
-                  <div class="p-msg in">
-                    <span class="p-who">Hannah Patel &middot; Sep 18, 2026, 9:44 AM</span>
-                    <div class="p-bubble">Received, Alex! Let&rsquo;s schedule the final walkthrough for Oct 30 at 10:00 AM.</div>
+                  <div class="tf-p-day">Friday, September 18, 2026</div>
+                  <div class="tf-p-msg" data-side="out">
+                    <span class="tf-p-meta"><b>Alex</b> &middot; Sep 18, 2026, 9:30 AM</span>
+                    <div class="tf-p-bubble">Hi Hannah, sending my 30-day notice for Unit 4B — move-out date is October 30.</div>
                   </div>
-                  <div class="p-msg out">
-                    <span class="p-who">Alex &middot; Oct 30, 2026, 9:58 AM</span>
-                    <div class="p-photo">
-                      <img src="/assets/demo-photo.jpg" alt="Empty cleaned apartment photo embedded inside exported iMessage PDF" width="146" height="92" loading="eager">
-                    </div>
-                    <div class="p-bubble">Unit 4B is empty and professionally cleaned. Keys are in the lockbox.</div>
+                  <div class="tf-p-msg" data-side="in">
+                    <span class="tf-p-meta"><b>Hannah Patel</b> &middot; Sep 18, 2026, 9:44 AM</span>
+                    <div class="tf-p-bubble">Received, Alex! Let&rsquo;s schedule the final walkthrough for Oct 30 at 10:00 AM.</div>
                   </div>
-                  <div class="p-msg in">
-                    <span class="p-who">Hannah Patel &middot; Oct 30, 2026, 11:42 AM</span>
-                    <div class="p-bubble">Walkthrough passed — refunding the full $2,400 deposit via bank transfer within 5 days.</div>
+                  <div class="tf-p-day">Friday, October 30, 2026</div>
+                  <div class="tf-p-msg" data-side="out">
+                    <span class="tf-p-meta"><b>Alex</b> &middot; Oct 30, 2026, 9:58 AM</span>
+                    <img class="tf-p-photo" src="/assets/demo-photo.jpg" alt="Empty cleaned apartment photo embedded inside exported iMessage PDF" width="250" height="156" loading="eager">
+                    <div class="tf-p-bubble">Unit 4B is empty and professionally cleaned. Keys are in the lockbox.</div>
+                  </div>
+                  <div class="tf-p-msg" data-side="in">
+                    <span class="tf-p-meta"><b>Hannah Patel</b> &middot; Oct 30, 2026, 11:42 AM</span>
+                    <div class="tf-p-bubble">Walkthrough passed — refunding the full $2,400 deposit within 5 days.</div>
+                  </div>
+                  <div class="tf-p-foot">
+                    <span class="tf-sha">SHA&#8209;256 &middot; 8F4A…C91E</span>
+                    <span>Page 1 of 2</span>
                   </div>
                 </div>
               </div>
@@ -284,7 +289,7 @@ export function getHomePage() {
       </div>
     </section>
 
-    <section class="trust-band" aria-label="Core privacy and platform guarantees">
+    <section class="trust-band" aria-label="Core privacy and platform highlights">
       <div class="container">
         <div class="trust-tiles">
           <div class="trust-tile">
@@ -309,8 +314,8 @@ export function getHomePage() {
     <section id="how-it-works" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>How it works</h2>
-          <p>Pick a conversation on your iPhone. TextFolio takes care of the rest.</p>
+          <h2>How it Works</h2>
+          <p>Pick a conversation. TextFolio takes care of the rest.</p>
         </div>
 
         <div class="how-bento">
@@ -322,7 +327,7 @@ export function getHomePage() {
             <div class="bento-phone-wrap">
               <div class="iphone-shell crop-bottom">
                 <div class="iphone-inner">
-                  <img src="/assets/ui-sources.jpg" alt="TextFolio Add Chat screen on iPhone showing iMessage, WhatsApp, Messenger, Instagram, Telegram, LINE, KakaoTalk, and WeChat" width="236" height="420" loading="lazy">
+                  <img src="/assets/ui-sources.jpg" alt="TextFolio Add Chat screen on iPhone showing iMessage, WhatsApp, Messenger, Instagram, Telegram, LINE, KakaoTalk, and WeChat" width="248" height="430" loading="lazy">
                 </div>
               </div>
             </div>
@@ -340,8 +345,8 @@ export function getHomePage() {
                 <div class="flow-chip">${ICONS.doc}</div>
               </div>
             </div>
-            <h3>TextFolio imports it locally</h3>
-            <p>Pull iMessage via signed Apple Shortcut (iOS 26+) or share a WhatsApp <code>.zip</code> export — every message stays in order on your device.</p>
+            <h3>TextFolio imports it</h3>
+            <p>Straight from iMessage (iOS 26+ Shortcut) or a WhatsApp <code>.zip</code> export: every message with timestamps and senders, in order.</p>
           </div>
 
           <div class="bento-card">
@@ -365,18 +370,18 @@ export function getHomePage() {
                 </div>
               </div>
             </div>
-            <h3>Export as PDF, CSV, or archive</h3>
-            <p>Save a formatted PDF for court or printing, an Excel-ready CSV spreadsheet, plain text, long PNG, or print straight via AirPrint.</p>
+            <h3>Export as PDF or Excel</h3>
+            <p>Download your messages as a formatted PDF for court, a CSV spreadsheet for sorting, plain text, long PNG, or print via AirPrint.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="features" class="section section-tight">
+    <section id="features" class="section">
       <div class="container">
         <div class="section-head">
           <h2>Everything you need</h2>
-          <p>Turn your conversations into clean records you can search, redact, archive, and print.</p>
+          <p>Turn your chats into data you can search, redact, back up, and print.</p>
         </div>
 
         <div class="grid-2">
@@ -389,11 +394,11 @@ export function getHomePage() {
                 <span class="app-pill-badge"><span class="app-dot" style="background:#0084ff;"></span>Messenger</span>
                 <span class="app-pill-badge"><span class="app-dot" style="background:#2aabee;"></span>Telegram</span>
                 <span class="app-pill-badge"><span class="app-dot" style="background:#06c755;"></span>LINE</span>
-                <span class="app-pill-badge"><span class="app-dot" style="background:#1d1d1f;"></span>WeChat &amp; More</span>
+                <span class="app-pill-badge"><span class="app-dot" style="background:#1e1e1e;"></span>WeChat &amp; More</span>
               </div>
             </div>
-            <h3>Works with any chat app</h3>
-            <p>Native iMessage Shortcut (iOS 26+), WhatsApp <code>.zip</code> with media, Instagram/Meta JSON, plus offline OCR scroll capture for any app.</p>
+            <h3>Works with any app</h3>
+            <p>Your conversations aren&rsquo;t stuck in one app. Export from iMessage, WhatsApp, Messenger, Instagram DMs, Telegram, Signal, and more.</p>
           </div>
 
           <div class="bento-card">
@@ -418,20 +423,20 @@ export function getHomePage() {
               </div>
             </div>
             <h3>Granular privacy &amp; date controls</h3>
-            <p>Narrow multi-year threads to exact dates, export only bookmarked texts, hide names, or automatically mask phone numbers on-device.</p>
+            <p>Narrow multi-year threads to exact dates, export only bookmarked texts, hide names, or automatically redact phone numbers on-device.</p>
           </div>
 
           <div class="bento-card">
             <div class="bento-art">
               <div class="court-pills">
-                <span class="court-pill">${ICONS.clock} Exact Timestamps</span>
+                <span class="court-pill">${ICONS.clock} Timestamps</span>
                 <span class="court-pill">${ICONS.hash} Bates #0001</span>
                 <span class="court-pill">${ICONS.eyeOff} Smart Redaction</span>
-                <span class="court-pill">${ICONS.shield} Local SHA-256</span>
+                <span class="court-pill">${ICONS.shield} Local SHA&#8209;256</span>
               </div>
             </div>
-            <h3>Court-friendly formatting</h3>
-            <p>Switch between authentic chat bubbles and numbered Legal Transcript PDFs on US Letter or A4 pages with cover sheets and integrity hashes.</p>
+            <h3>Court-friendly exports</h3>
+            <p>Get a clean, readable record with sender names, timestamps, message order, optional Bates numbers, and local SHA&#8209;256 verification.</p>
           </div>
 
           <div class="bento-card">
@@ -439,11 +444,11 @@ export function getHomePage() {
               <div class="court-pills">
                 <span class="court-pill">${ICONS.lock} Face ID Lock</span>
                 <span class="court-pill">${ICONS.phone} 100% On-Device</span>
-                <span class="court-pill">${ICONS.shield} Zero Ad Trackers</span>
+                <span class="court-pill">${ICONS.shield} Zero Trackers</span>
               </div>
             </div>
             <h3>Private by architecture</h3>
-            <p>Stored inside iOS&rsquo;s encrypted app sandbox (<code>FileProtectionType.complete</code>). Direct imports and Offline OCR never leave your phone; optional AI Vision is strictly opt-in and stateless.</p>
+            <p>Stored inside iOS&rsquo;s hardware-encrypted sandbox (<code>FileProtectionType.complete</code>). Direct imports and Offline OCR stay on-device; optional AI Vision is strictly opt-in.</p>
           </div>
         </div>
       </div>
@@ -453,72 +458,69 @@ export function getHomePage() {
       <div class="container">
         <div class="section-head">
           <h2>See what you get</h2>
-          <p>One chat. Every format ready to save, share, or print.</p>
+          <p>One chat. Every format ready to save, print, or share.</p>
         </div>
 
         <div class="grid-2">
           <div class="format-card">
             <div class="format-paper-stage">
-              <div class="format-paper">
-                <div class="paper-head">
-                  <strong>Messages exported from: Alex</strong><br>
-                  With: Hannah Patel &middot; US Letter &middot; Color
+              <div class="tf-paper-inner">
+                <div class="tf-p-head">
+                  <p><b>Messages exported from: Alex</b></p>
+                  <p>With: Hannah Patel &middot; US Letter &middot; Color</p>
                 </div>
-                <div class="paper-bubbles">
-                  <div class="p-msg out">
-                    <span class="p-who">Alex &middot; Sep 18, 9:30 AM</span>
-                    <div class="p-bubble">Sending my 30-day notice for Unit 4B — move-out Oct 30.</div>
-                  </div>
-                  <div class="p-msg out">
-                    <span class="p-who">Alex &middot; Oct 30, 9:58 AM</span>
-                    <div class="p-photo">
-                      <img src="/assets/demo-photo.jpg" alt="Inline photo inside Chat Bubbles PDF export" width="146" height="82" loading="lazy">
-                    </div>
-                  </div>
-                  <div class="p-msg in">
-                    <span class="p-who">Hannah Patel &middot; Oct 30, 11:42 AM</span>
-                    <div class="p-bubble">Walkthrough passed — full $2,400 deposit refunded.</div>
-                  </div>
+                <div class="tf-p-day">Friday, September 18, 2026</div>
+                <div class="tf-p-msg" data-side="out">
+                  <span class="tf-p-meta"><b>Alex</b> &middot; Sep 18, 9:30 AM</span>
+                  <div class="tf-p-bubble">Sending my 30-day notice for Unit 4B — move-out Oct 30.</div>
+                </div>
+                <div class="tf-p-msg" data-side="out">
+                  <span class="tf-p-meta"><b>Alex</b> &middot; Oct 30, 9:58 AM</span>
+                  <img class="tf-p-photo" src="/assets/demo-photo.jpg" alt="Inline photo inside Chat Bubbles PDF export" width="250" height="156" loading="lazy">
+                </div>
+                <div class="tf-p-msg" data-side="in">
+                  <span class="tf-p-meta"><b>Hannah Patel</b> &middot; Oct 30, 11:42 AM</span>
+                  <div class="tf-p-bubble">Walkthrough passed — full $2,400 deposit refunded.</div>
                 </div>
               </div>
             </div>
-            <h3>Chat Bubbles PDF</h3>
-            <p>Familiar iMessage layout with exact timestamps and inline photos.</p>
+            <h3>Chat bubbles</h3>
+            <p>Photos appear right inside the chat with exact timestamps.</p>
           </div>
 
           <div class="format-card" id="transcript-sample">
             <div class="format-paper-stage">
-              <div class="format-paper">
-                <div class="paper-head">
-                  <strong>LEGAL TRANSCRIPT &middot; EXHIBIT A</strong><br>
-                  Hannah Patel &middot; US Letter &middot; Local SHA-256
+              <div class="tf-paper-inner">
+                <div class="tf-p-head">
+                  <p><b>LEGAL TRANSCRIPT &middot; EXHIBIT A</b></p>
+                  <p>Hannah Patel &middot; US Letter &middot; Local SHA&#8209;256</p>
                 </div>
-                <div class="transcript-rows">
-                  <div class="t-row">
-                    <div class="t-row-top"><strong>#001 Alex</strong><span>Sep 18, 2026 &middot; 09:30 AM</span></div>
-                    <p class="t-row-text">Sending 30-day notice for Unit 4B — move-out October 30.</p>
+                <div class="tf-tr-list">
+                  <div class="tf-tr-row">
+                    <div class="tf-tr-top"><b>#001 Alex</b><span>Sep 18, 09:30 AM</span></div>
+                    <p class="tf-tr-text">Sending 30-day notice for Unit 4B — move-out October 30.</p>
                   </div>
-                  <div class="t-row">
-                    <div class="t-row-top"><strong>#002 Hannah Patel</strong><span>Sep 18, 2026 &middot; 09:44 AM</span></div>
-                    <p class="t-row-text">Received! Final walkthrough confirmed Oct 30 at 10:00 AM.</p>
+                  <div class="tf-tr-row">
+                    <div class="tf-tr-top"><b>#002 Hannah Patel</b><span>Sep 18, 09:44 AM</span></div>
+                    <p class="tf-tr-text">Received! Final walkthrough confirmed Oct 30 at 10:00 AM.</p>
                   </div>
-                  <div class="t-row redacted-row">
-                    <div class="t-row-top"><strong>#003 Alex</strong><span>Oct 14, 2026 &middot; 02:19 PM</span></div>
-                    <p class="t-row-text">Account <span class="mask-bar">•••• 4821</span> &middot; Phone <span class="mask-bar">(415) 555-0194</span></p>
+                  <div class="tf-tr-row is-redacted">
+                    <div class="tf-tr-top"><b>#003 Alex</b><span>Oct 14, 02:19 PM</span></div>
+                    <p class="tf-tr-text">Account <span class="mask-bar">•••• 4821</span> &middot; Phone <span class="mask-bar">(415) 555-0194</span></p>
                   </div>
-                  <div class="t-row">
-                    <div class="t-row-top"><strong>#004 Hannah Patel</strong><span>Oct 30, 2026 &middot; 11:42 AM</span></div>
-                    <p class="t-row-text">Passed inspection — full $2,400 deposit refunded.</p>
+                  <div class="tf-tr-row">
+                    <div class="tf-tr-top"><b>#004 Hannah Patel</b><span>Oct 30, 11:42 AM</span></div>
+                    <p class="tf-tr-text">Passed inspection — full $2,400 deposit refunded.</p>
                   </div>
                 </div>
-                <div class="paper-foot">
-                  <span class="paper-sha">SHA-256 &middot; 8F4A…C91E</span>
+                <div class="tf-p-foot">
+                  <span class="tf-sha">SHA&#8209;256 &middot; 8F4A…C91E</span>
                   <span>BATES #0001</span>
                 </div>
               </div>
             </div>
-            <h3>Numbered Legal Transcript PDF</h3>
-            <p>Indexed entries, optional Bates stamps, and one-tap on-device redaction.</p>
+            <h3>Numbered transcript</h3>
+            <p>Indexed entries, Bates numbers, and one-tap on-device redaction.</p>
             <button type="button" id="toggle-redaction-sample" class="format-action-btn" aria-pressed="true">
               ${ICONS.eyeOff}
               <span>Smart Redaction: On</span>
@@ -534,11 +536,11 @@ export function getHomePage() {
                 <span class="doc-ext txt">TXT</span>
               </div>
               <div>
-                <h4>Plain Text (.txt)</h4>
-                <p>Date, time, and sender on every line for effortless copying and archiving.</p>
+                <h4>Plain text</h4>
+                <p>Date, time, and sender on every message.</p>
               </div>
             </div>
-            <span class="format-row-meta">Searchable text</span>
+            <span class="format-row-meta">.txt transcript</span>
           </div>
 
           <div class="format-list-row">
@@ -548,11 +550,11 @@ export function getHomePage() {
                 <span class="doc-ext csv">CSV</span>
               </div>
               <div>
-                <h4>Spreadsheet (.csv)</h4>
-                <p>One message per row — open cleanly in Microsoft Excel or Apple Numbers.</p>
+                <h4>Spreadsheet</h4>
+                <p>One message per row — open cleanly in Excel or Apple Numbers.</p>
               </div>
             </div>
-            <span class="format-row-meta">Excel &amp; Numbers</span>
+            <span class="format-row-meta">.csv spreadsheet</span>
           </div>
 
           <div class="format-list-row">
@@ -562,44 +564,44 @@ export function getHomePage() {
                 <span class="doc-ext zip">ZIP</span>
               </div>
               <div>
-                <h4>Evidence Archive Bundle (.zip) &amp; Long PNG</h4>
-                <p>Full transcript, original media attachments, and a local SHA-256 checksum manifest.</p>
+                <h4>Evidence archive &amp; Long PNG</h4>
+                <p>Full transcript, original media attachments, and a local SHA&#8209;256 checksum manifest.</p>
               </div>
             </div>
-            <span class="format-row-meta">Full backup + AirPrint</span>
+            <span class="format-row-meta">.zip + AirPrint</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-tight">
+    <section class="section-inverted">
       <div class="container">
         <div class="section-head">
           <h2>When the conversation matters</h2>
-          <p>Turn important texts into organized records for court, landlord disputes, HR, or family keepsakes — no complicated desktop software required.</p>
+          <p>Turn important conversations into clear, organized records for court, custody cases, workplace issues, or your own files. No complicated desktop software required.</p>
         </div>
 
         <div class="cases-grid">
           <div class="case-card">
-            <h3>Keep family memories</h3>
-            <p>Preserve meaningful messages and photos from parents, grandparents, or loved ones as timeless PDFs before turning on <a href="/guides/save-text-messages-before-auto-delete">iPhone auto-delete</a>.</p>
+            <h3>Keep personal records</h3>
+            <p>Preserve meaningful messages and photos from parents, partners, or loved ones as timeless PDFs before turning on <a href="/guides/save-text-messages-before-auto-delete">iPhone auto-delete</a>.</p>
           </div>
 
           <div class="case-card">
-            <h3>Disputes &amp; documentation</h3>
-            <p>Create clear chronological timelines for landlord-tenant deposit disputes, contractor agreements, client compliance, or HR reports.</p>
+            <h3>Disputes and documentation</h3>
+            <p>Organize conversations for landlord-tenant deposit disputes, contractor agreements, HR complaints, and other situations where a clear record matters.</p>
           </div>
 
           <div class="case-card full">
-            <h3>Court &amp; custody preparation</h3>
-            <p>Format clean, paginated PDFs with exact timestamps, sender names, Bates numbers, and Smart Redaction for <a href="/guides/print-text-messages-for-court">court filings, mediation, or attorney review</a>. TextFolio is a formatting utility, not a law firm — always keep your original phone untouched.</p>
+            <h3>Court and custody cases</h3>
+            <p>Export conversations into clean PDFs for <a href="/guides/print-text-messages-for-court">court filings, custody hearings, mediation, or a meeting with your attorney</a>. TextFolio is a formatting utility, not a law firm — always keep your original device untouched.</p>
           </div>
         </div>
 
         <div class="case-checks">
           <div class="case-check-item">
             ${ICONS.checkBox}
-            <p>Preserves sender names, exact timestamps, and message order</p>
+            <p>Preserves sender names, timestamps, and message order</p>
           </div>
           <div class="case-check-item">
             ${ICONS.checkBox}
@@ -607,17 +609,17 @@ export function getHomePage() {
           </div>
           <div class="case-check-item">
             ${ICONS.checkBox}
-            <p>Your chat data stays on your iPhone — export in minutes</p>
+            <p>Your chat data stays on your device. Export directly from your phone in minutes.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="compare" class="section section-tight">
+    <section id="compare" class="section">
       <div class="container">
         <div class="section-head">
           <h2>How TextFolio compares</h2>
-          <p>Every export method has trade-offs. Here is when TextFolio fits best — and when a desktop backup tool makes more sense.</p>
+          <p>Every export method has trade-offs. Here is when TextFolio fits best — and when a desktop tool makes more sense.</p>
         </div>
 
         <div class="table-wrap">
@@ -676,8 +678,8 @@ export function getHomePage() {
     <section id="pricing" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Import &amp; preview free.</h2>
-          <p>Download TextFolio and verify your imported conversation looks right first. Billed securely through Apple — cancel anytime in iOS Settings.</p>
+          <h2>Import &amp; preview free</h2>
+          <p>Verify your imported conversation looks right on your iPhone first. Billed securely through Apple — cancel anytime in iOS Settings.</p>
         </div>
 
         <div class="pricing-grid">
@@ -724,7 +726,7 @@ export function getHomePage() {
               <li>${ICONS.check}<span>New parsers &amp; PDF templates included</span></li>
               <li>${ICONS.check}<span>Restore purchases across your Apple devices</span></li>
             </ul>
-            <a class="btn btn-primary" style="width:100%;" href="${SITE.appStoreUrl}" target="_blank" rel="noopener">Get on App Store</a>
+            <a class="btn btn-hero" style="width:100%;" href="${SITE.appStoreUrl}" target="_blank" rel="noopener">Get on App Store</a>
           </div>
         </div>
 
@@ -734,7 +736,7 @@ export function getHomePage() {
       </div>
     </section>
 
-    <section id="guides" class="section section-tight">
+    <section id="guides" class="section">
       <div class="container">
         <div class="section-head">
           <h2>Step-by-step export guides</h2>
@@ -747,10 +749,10 @@ export function getHomePage() {
       </div>
     </section>
 
-    <section id="faq" class="section">
+    <section id="faq" class="section-faq">
       <div class="container">
         <div class="section-head">
-          <h2>Common questions</h2>
+          <h2>Frequently asked questions</h2>
         </div>
 
         <div class="faq-list">
@@ -814,7 +816,7 @@ export function getGuidesIndexPage() {
       </div>
     </section>
 
-    <section class="section section-tight">
+    <section class="section">
       <div class="container">
         <div class="guides-bento">
           ${cards}
@@ -836,12 +838,12 @@ export function getGuidesIndexPage() {
 
 export function get404Page() {
   const body = `
-    <section class="section" style="text-align:center;">
+    <section class="section" style="text-align:center;padding:112px 0;">
       <div class="prose-container">
-        <h1 style="margin:0 0 12px;font-size:40px;letter-spacing:-0.03em;">Page not found</h1>
-        <p style="color:var(--ink-secondary);margin:0 0 28px;">That page doesn&rsquo;t exist or may have moved. Head back to TextFolio or browse our iPhone export guides.</p>
+        <h1 style="margin:0 0 12px;font-size:40px;letter-spacing:-0.025em;">Page not found</h1>
+        <p style="color:var(--muted);margin:0 0 28px;">That page doesn&rsquo;t exist or may have moved. Head back to TextFolio or browse our iPhone export guides.</p>
         <div class="btn-row center">
-          <a class="btn btn-primary" href="/">Go to Homepage</a>
+          <a class="btn btn-hero" href="/">Go to Homepage</a>
           <a class="btn btn-tint" href="/guides">Browse Guides</a>
         </div>
       </div>

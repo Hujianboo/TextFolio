@@ -20,6 +20,22 @@ export function escapeHtml(str) {
     .replaceAll('"', "&quot;");
 }
 
+const SCROLL_NAV_SCRIPT = `<script>
+(function () {
+  var hdr = document.querySelector('.site-header');
+  if (!hdr) return;
+  function syncNav() {
+    if (window.scrollY > 120) {
+      hdr.classList.add('is-visible');
+    } else {
+      hdr.classList.remove('is-visible');
+    }
+  }
+  window.addEventListener('scroll', syncNav, { passive: true });
+  syncNav();
+})();
+</script>`;
+
 export function renderPage({
   title,
   description,
@@ -33,7 +49,8 @@ export function renderPage({
   showFooterCta = true,
   extraScripts = "",
 }) {
-  const canonical = path === "/" ? `${SITE.url}/` : `${SITE.url}${path}`;
+  const isHome = path === "/";
+  const canonical = isHome ? `${SITE.url}/` : `${SITE.url}${path}`;
   const jsonLd = schemas
     .map(
       (schema) =>
@@ -41,17 +58,20 @@ export function renderPage({
     )
     .join("\n  ");
 
-  const footerCtaHtml = showFooterCta
+  const closingCtaHtml = showFooterCta
     ? `
-      <div class="footer-cta">
-        <img class="footer-cta-icon" src="/assets/apple-touch-icon.png" alt="TextFolio app icon" width="60" height="60">
-        <h2>Export your conversations cleanly.</h2>
-        <p>Download TextFolio for iPhone, import locally in minutes, and preview your chat before exporting.</p>
-        <a class="btn btn-primary" href="${SITE.appStoreUrl}" target="_blank" rel="noopener">
-          ${APPLE_SVG}
-          <span>Download for iPhone</span>
-        </a>
-      </div>`
+  <section id="download" class="closing-cta">
+    <div class="container">
+      <img class="closing-cta-icon" src="/assets/apple-touch-icon.png" alt="TextFolio app icon" width="64" height="64">
+      <div class="closing-pill">Local-first &middot; Free import &amp; preview &middot; iPhone</div>
+      <h2>Start exporting your messages</h2>
+      <p>Download TextFolio for iPhone, import your conversation locally in minutes, and inspect every page before exporting.</p>
+      <a class="btn btn-white" href="${SITE.appStoreUrl}" target="_blank" rel="noopener">
+        ${APPLE_SVG}
+        <span>Download for iPhone</span>
+      </a>
+    </div>
+  </section>`
     : "";
 
   return `<!DOCTYPE html>
@@ -84,7 +104,7 @@ export function renderPage({
   <link rel="stylesheet" href="/styles.css">
   ${jsonLd}
 </head>
-<body>
+<body${isHome ? ' class="is-home"' : ""}>
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="/">
@@ -107,10 +127,9 @@ export function renderPage({
   <main>
 ${body}
   </main>
-
+${closingCtaHtml}
   <footer class="site-footer">
     <div class="container">
-      ${footerCtaHtml}
       <div class="footer-grid">
         <div class="footer-col">
           <a class="brand" href="/" style="margin-bottom:12px;">
@@ -120,7 +139,7 @@ ${body}
           <p style="margin:0 0 10px;max-width:270px;line-height:1.55;">
             Local-first iOS app for turning iMessage, SMS, WhatsApp, Instagram, Messenger, and Telegram chats into clean PDFs, CSVs, and archives.
           </p>
-          <p style="margin:0;font-size:12.5px;color:var(--ink-muted);">
+          <p style="margin:0;font-size:12.5px;color:var(--muted-light);">
             Built by ${SITE.developer}.
           </p>
         </div>
@@ -167,6 +186,7 @@ ${body}
       </div>
     </div>
   </footer>
+  ${isHome ? SCROLL_NAV_SCRIPT : ""}
   ${extraScripts}
 </body>
 </html>
