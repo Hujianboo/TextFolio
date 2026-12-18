@@ -1,5 +1,11 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { SITE, APPLE_SVG, escapeHtml } from "../layout.mjs";
 import { GUIDES } from "./guides.mjs";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const SAMPLES_DIR = path.resolve(__dirname, "../samples");
 
 const ICONS = {
   phone: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="12" height="20" x="6" y="2" rx="2.5"/><path d="M12 18h.01"/></svg>`,
@@ -29,22 +35,128 @@ const PDF_CORNER_SVG = `<svg class="pdf-corner-badge" viewBox="0 0 68 82" fill="
 
 const HOME_SCRIPT = `<script>
 (function () {
-  var btn = document.getElementById('toggle-redaction-sample');
-  if (!btn) return;
-  var masked = true;
-  btn.addEventListener('click', function () {
-    masked = !masked;
-    btn.setAttribute('aria-pressed', masked ? 'true' : 'false');
-    var txt = btn.querySelector('span');
-    if (txt) txt.textContent = masked ? 'Smart Redaction: On' : 'Smart Redaction: Off';
-    document.querySelectorAll('#transcript-sample .mask-bar').forEach(function (el) {
-      el.classList.toggle('is-revealed', !masked);
+  var dialog = document.getElementById('sample-dialog');
+  if (!dialog) return;
+  var titleEl = document.getElementById('dlg-title');
+  var subEl = document.getElementById('dlg-sub');
+  var bodyEl = document.getElementById('dlg-body');
+  var dlBtn = document.getElementById('dlg-download');
+  var closeBtn = document.getElementById('dlg-close');
+
+  var SAMPLES = {
+    bubbles: {
+      title: 'Chat Bubbles — Sample PDF',
+      sub: 'textfolio-sample-chat-bubbles.pdf · 2 pages · US Letter',
+      href: '/samples/textfolio-sample-chat-bubbles.pdf',
+      dlLabel: 'Download sample PDF',
+      templateId: 'tpl-sample-bubbles',
+    },
+    transcript: {
+      title: 'Numbered Legal Transcript — Sample PDF',
+      sub: 'textfolio-sample-legal-transcript.pdf · 2 pages · Bates & Smart Redaction',
+      href: '/samples/textfolio-sample-legal-transcript.pdf',
+      dlLabel: 'Download sample PDF',
+      templateId: 'tpl-sample-transcript',
+    },
+    txt: {
+      title: 'Plain Text — Sample Export',
+      sub: 'textfolio-sample-messages.txt · UTF-8',
+      href: '/samples/textfolio-sample-messages.txt',
+      dlLabel: 'Download sample TXT',
+      templateId: 'tpl-sample-txt',
+    },
+    csv: {
+      title: 'Spreadsheet — Sample CSV',
+      sub: 'textfolio-sample-messages.csv · Excel & Apple Numbers',
+      href: '/samples/textfolio-sample-messages.csv',
+      dlLabel: 'Download sample CSV',
+      templateId: 'tpl-sample-csv',
+    },
+  };
+
+  function openSample(key) {
+    var cfg = SAMPLES[key];
+    if (!cfg) return;
+    titleEl.textContent = cfg.title;
+    subEl.textContent = cfg.sub;
+    dlBtn.href = cfg.href;
+    dlBtn.setAttribute('download', cfg.href.split('/').pop());
+    dlBtn.textContent = cfg.dlLabel;
+    var tpl = document.getElementById(cfg.templateId);
+    bodyEl.innerHTML = tpl ? tpl.innerHTML : '';
+    bodyEl.scrollTop = 0;
+    if (typeof dialog.showModal === 'function') {
+      dialog.showModal();
+    } else {
+      window.open(cfg.href, '_blank', 'noopener');
+    }
+  }
+
+  document.querySelectorAll('[data-open-sample]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      openSample(el.getAttribute('data-open-sample'));
     });
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      dialog.close();
+    });
+  }
+
+  dialog.addEventListener('click', function (e) {
+    if (e.target === dialog) dialog.close();
   });
 })();
 </script>`;
 
 export function getHomePage() {
+  const sampleTxtContent = fs
+    .readFileSync(path.join(SAMPLES_DIR, "textfolio-sample-messages.txt"), "utf8")
+    .trimEnd();
+
+  const rawCsv = fs
+    .readFileSync(path.join(SAMPLES_DIR, "textfolio-sample-messages.csv"), "utf8")
+    .replace(/^\uFEFF/, "")
+    .trim();
+
+  function parseCsvRow(line) {
+    const out = [];
+    let cur = "";
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (inQuotes) {
+        if (ch === '"' && line[i + 1] === '"') {
+          cur += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = false;
+        } else {
+          cur += ch;
+        }
+      } else if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ",") {
+        out.push(cur);
+        cur = "";
+      } else {
+        cur += ch;
+      }
+    }
+    out.push(cur);
+    return out;
+  }
+
+  const sampleCsvRowsHtml = rawCsv
+    .split(/\r?\n/)
+    .slice(1)
+    .map((line) => {
+      const [ts = "", contact = "", msg = "", att = ""] = parseCsvRow(line);
+      return `<tr><td>${escapeHtml(ts)}</td><td><strong>${escapeHtml(contact)}</strong></td><td>${escapeHtml(msg)}</td><td>${escapeHtml(att || "—")}</td></tr>`;
+    })
+    .join("");
+
   const homeFaqs = [
     {
       q: "Can TextFolio export iMessage and SMS to PDF without a computer?",
@@ -179,9 +291,9 @@ export function getHomePage() {
               ${APPLE_SVG}
               <span>Download For iPhone</span>
             </a>
-            <a class="btn-link" href="#formats">
+            <a class="btn-link" href="/samples/textfolio-sample-chat-bubbles.pdf" download="textfolio-sample-chat-bubbles.pdf">
               ${ICONS.arrowDown}
-              <span>See sample formats</span>
+              <span>Download sample PDF</span>
             </a>
           </div>
 
@@ -389,73 +501,34 @@ export function getHomePage() {
       <div class="container">
         <div class="section-head">
           <h2>See what you get</h2>
-          <p>One chat. Every format ready to save, print, or share.</p>
+          <p>One chat. Real sample files ready to view, download, save, or print.</p>
         </div>
 
         <div class="grid-2">
           <div class="format-card">
-            <div class="format-paper-stage">
-              <div class="tf-paper-inner">
-                <div class="tf-p-head">
-                  <p><b>Messages exported from: Alex</b></p>
-                  <p>With: Hannah Patel &middot; US Letter &middot; Color</p>
-                </div>
-                <div class="tf-p-day">Friday, September 18, 2026</div>
-                <div class="tf-p-msg" data-side="out">
-                  <span class="tf-p-meta"><b>Alex</b> &middot; Sep 18, 9:30 AM</span>
-                  <div class="tf-p-bubble">Sending my 30-day notice for Unit 4B — move-out Oct 30.</div>
-                </div>
-                <div class="tf-p-msg" data-side="out">
-                  <span class="tf-p-meta"><b>Alex</b> &middot; Oct 30, 9:58 AM</span>
-                  <img class="tf-p-photo" src="/assets/demo-photo.jpg" alt="Inline photo inside Chat Bubbles PDF export" width="250" height="156" loading="lazy">
-                </div>
-                <div class="tf-p-msg" data-side="in">
-                  <span class="tf-p-meta"><b>Hannah Patel</b> &middot; Oct 30, 11:42 AM</span>
-                  <div class="tf-p-bubble">Walkthrough passed — full $2,400 deposit refunded.</div>
-                </div>
-              </div>
-            </div>
+            <button type="button" class="format-paper-btn" data-open-sample="bubbles" aria-label="View Chat Bubbles sample PDF">
+              <img src="/assets/sample-bubbles-p1.jpg" alt="Page 1 of TextFolio Chat Bubbles sample PDF showing timestamped messages and inline photo" width="960" height="1242" loading="lazy">
+            </button>
             <h3>Chat bubbles</h3>
-            <p>Photos appear right inside the chat with exact timestamps.</p>
+            <p>Photos appear right in the chat with exact timestamps.</p>
+            <div class="format-actions">
+              <button type="button" class="act-view" data-open-sample="bubbles">View PDF</button>
+              <span class="act-sep" aria-hidden="true">|</span>
+              <a class="act-dl" href="/samples/textfolio-sample-chat-bubbles.pdf" download="textfolio-sample-chat-bubbles.pdf">Download</a>
+            </div>
           </div>
 
-          <div class="format-card" id="transcript-sample">
-            <div class="format-paper-stage">
-              <div class="tf-paper-inner">
-                <div class="tf-p-head">
-                  <p><b>LEGAL TRANSCRIPT &middot; EXHIBIT A</b></p>
-                  <p>Hannah Patel &middot; US Letter &middot; Local SHA&#8209;256</p>
-                </div>
-                <div class="tf-tr-list">
-                  <div class="tf-tr-row">
-                    <div class="tf-tr-top"><b>#001 Alex</b><span>Sep 18, 09:30 AM</span></div>
-                    <p class="tf-tr-text">Sending 30-day notice for Unit 4B — move-out October 30.</p>
-                  </div>
-                  <div class="tf-tr-row">
-                    <div class="tf-tr-top"><b>#002 Hannah Patel</b><span>Sep 18, 09:44 AM</span></div>
-                    <p class="tf-tr-text">Received! Final walkthrough confirmed Oct 30 at 10:00 AM.</p>
-                  </div>
-                  <div class="tf-tr-row is-redacted">
-                    <div class="tf-tr-top"><b>#003 Alex</b><span>Oct 14, 02:19 PM</span></div>
-                    <p class="tf-tr-text">Account <span class="mask-bar">•••• 4821</span> &middot; Phone <span class="mask-bar">(415) 555-0194</span></p>
-                  </div>
-                  <div class="tf-tr-row">
-                    <div class="tf-tr-top"><b>#004 Hannah Patel</b><span>Oct 30, 11:42 AM</span></div>
-                    <p class="tf-tr-text">Passed inspection — full $2,400 deposit refunded.</p>
-                  </div>
-                </div>
-                <div class="tf-p-foot">
-                  <span class="tf-sha">SHA&#8209;256 &middot; 8F4A…C91E</span>
-                  <span>BATES #0001</span>
-                </div>
-              </div>
-            </div>
-            <h3>Numbered transcript</h3>
-            <p>Indexed entries, Bates numbers, and one-tap on-device redaction.</p>
-            <button type="button" id="toggle-redaction-sample" class="format-action-btn" aria-pressed="true">
-              ${ICONS.eyeOff}
-              <span>Smart Redaction: On</span>
+          <div class="format-card">
+            <button type="button" class="format-paper-btn" data-open-sample="transcript" aria-label="View Numbered Legal Transcript sample PDF">
+              <img src="/assets/sample-transcript-p1.jpg" alt="Page 1 of TextFolio Numbered Legal Transcript sample PDF showing 4-column indexed entries, Bates stamp, and Smart Redaction" width="960" height="1242" loading="lazy">
             </button>
+            <h3>Numbered transcript</h3>
+            <p>Indexed 4-column rows, Bates numbers, redaction &amp; SHA&#8209;256.</p>
+            <div class="format-actions">
+              <button type="button" class="act-view" data-open-sample="transcript">View PDF</button>
+              <span class="act-sep" aria-hidden="true">|</span>
+              <a class="act-dl" href="/samples/textfolio-sample-legal-transcript.pdf" download="textfolio-sample-legal-transcript.pdf">Download</a>
+            </div>
           </div>
         </div>
 
@@ -471,7 +544,11 @@ export function getHomePage() {
                 <p>Date, time, and sender on every message.</p>
               </div>
             </div>
-            <span class="format-row-meta">.txt transcript</span>
+            <div class="format-actions">
+              <button type="button" class="act-view" data-open-sample="txt">View TXT</button>
+              <span class="act-sep" aria-hidden="true">|</span>
+              <a class="act-dl" href="/samples/textfolio-sample-messages.txt" download="textfolio-sample-messages.txt">Download</a>
+            </div>
           </div>
 
           <div class="format-list-row">
@@ -485,7 +562,11 @@ export function getHomePage() {
                 <p>One message per row — open cleanly in Excel or Apple Numbers.</p>
               </div>
             </div>
-            <span class="format-row-meta">.csv spreadsheet</span>
+            <div class="format-actions">
+              <button type="button" class="act-view" data-open-sample="csv">View CSV</button>
+              <span class="act-sep" aria-hidden="true">|</span>
+              <a class="act-dl" href="/samples/textfolio-sample-messages.csv" download="textfolio-sample-messages.csv">Download</a>
+            </div>
           </div>
 
           <div class="format-list-row">
@@ -503,6 +584,52 @@ export function getHomePage() {
           </div>
         </div>
       </div>
+
+      <dialog id="sample-dialog" class="sample-dialog" aria-labelledby="dlg-title">
+        <div class="dlg-head">
+          <div>
+            <h3 id="dlg-title" class="dlg-title">Sample Export</h3>
+            <p id="dlg-sub" class="dlg-sub"></p>
+          </div>
+          <button type="button" id="dlg-close" class="dlg-close" aria-label="Close preview">&times;</button>
+        </div>
+        <div id="dlg-body" class="dlg-body"></div>
+        <div class="dlg-foot">
+          <span class="dlg-foot-note">Real sample generated in TextFolio&rsquo;s US Letter export format.</span>
+          <a id="dlg-download" class="btn btn-primary" href="/samples/textfolio-sample-chat-bubbles.pdf" download>Download sample PDF</a>
+        </div>
+      </dialog>
+
+      <template id="tpl-sample-bubbles">
+        <div class="dlg-pages">
+          <img src="/assets/sample-bubbles-p1.jpg" alt="Chat Bubbles Sample PDF Page 1" width="960" height="1242">
+          <img src="/assets/sample-bubbles-p2.jpg" alt="Chat Bubbles Sample PDF Page 2" width="960" height="1242">
+        </div>
+      </template>
+
+      <template id="tpl-sample-transcript">
+        <div class="dlg-pages">
+          <img src="/assets/sample-transcript-p1.jpg" alt="Numbered Legal Transcript Sample PDF Page 1" width="960" height="1242">
+          <img src="/assets/sample-transcript-p2.jpg" alt="Numbered Legal Transcript Sample PDF Page 2" width="960" height="1242">
+        </div>
+      </template>
+
+      <template id="tpl-sample-txt">
+        <pre class="dlg-txt-sheet">${escapeHtml(sampleTxtContent)}</pre>
+      </template>
+
+      <template id="tpl-sample-csv">
+        <div class="dlg-csv-wrap">
+          <table>
+            <thead>
+              <tr><th>Timestamp</th><th>Contact</th><th>Message</th><th>Attachment</th></tr>
+            </thead>
+            <tbody>
+              ${sampleCsvRowsHtml}
+            </tbody>
+          </table>
+        </div>
+      </template>
     </section>
 
     <section class="section-inverted">

@@ -17,6 +17,8 @@ const ROOT = path.resolve(__dirname, "..");
 const PUBLIC_DIR = path.join(ROOT, "public");
 const SRC_ASSETS = path.join(__dirname, "assets");
 const DEST_ASSETS = path.join(PUBLIC_DIR, "assets");
+const SRC_SAMPLES = path.join(__dirname, "samples");
+const DEST_SAMPLES = path.join(PUBLIC_DIR, "samples");
 
 function cleanAndMkdir(dir) {
   fs.rmSync(dir, { recursive: true, force: true });
@@ -44,9 +46,12 @@ function copyDir(src, dest) {
 
 cleanAndMkdir(PUBLIC_DIR);
 
-// Copy stylesheet & optimized static images
+// Copy stylesheet, optimized static images & downloadable sample exports
 fs.copyFileSync(path.join(__dirname, "styles.css"), path.join(PUBLIC_DIR, "styles.css"));
 copyDir(SRC_ASSETS, DEST_ASSETS);
+if (fs.existsSync(SRC_SAMPLES)) {
+  copyDir(SRC_SAMPLES, DEST_SAMPLES);
+}
 
 // Render all HTML pages
 const pages = [
@@ -171,6 +176,9 @@ writeOut(
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/samples/*
+  Cache-Control: public, max-age=86400
 
 /styles.css
   Cache-Control: public, max-age=86400
