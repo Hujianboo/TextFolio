@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -44,6 +45,33 @@ function copyDir(src, dest) {
   }
 }
 
+function fileHash(filePath) {
+  return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex").slice(0, 8);
+}
+
+function collectHashes(baseDir, urlPrefix, map) {
+  if (!fs.existsSync(baseDir)) return;
+  for (const entry of fs.readdirSync(baseDir, { withFileTypes: true })) {
+    const full = path.join(baseDir, entry.name);
+    const urlPath = `${urlPrefix}/${entry.name}`;
+    if (entry.isDirectory()) {
+      collectHashes(full, urlPath, map);
+    } else {
+      map.set(urlPath, fileHash(full));
+    }
+  }
+}
+
+function versionAssetUrls(html, assetHashes) {
+  return html.replace(
+    /(["'])(\/(?:styles\.css|assets\/[^"'?#]+|samples\/[^"'?#]+))\1/g,
+    (match, quote, assetPath) => {
+      const hash = assetHashes.get(assetPath);
+      return hash ? `${quote}${assetPath}?v=${hash}${quote}` : match;
+    }
+  );
+}
+
 cleanAndMkdir(PUBLIC_DIR);
 
 // Copy stylesheet, optimized static images & downloadable sample exports
@@ -52,6 +80,12 @@ copyDir(SRC_ASSETS, DEST_ASSETS);
 if (fs.existsSync(SRC_SAMPLES)) {
   copyDir(SRC_SAMPLES, DEST_SAMPLES);
 }
+
+// Compute content hashes so browsers & CDN always pick up updated CSS, images & samples immediately
+const assetHashes = new Map();
+assetHashes.set("/styles.css", fileHash(path.join(PUBLIC_DIR, "styles.css")));
+collectHashes(DEST_ASSETS, "/assets", assetHashes);
+collectHashes(DEST_SAMPLES, "/samples", assetHashes);
 
 // Render all HTML pages
 const pages = [
@@ -70,11 +104,11 @@ const pages = [
 ];
 
 for (const page of pages) {
-  writeOut(page.file, renderPage(page.data));
+  writeOut(page.file, versionAssetUrls(renderPage(page.data), assetHashes));
 }
 
 // 404 page
-writeOut("404.html", renderPage(get404Page()));
+writeOut("404.html", versionAssetUrls(renderPage(get404Page()), assetHashes));
 
 // sitemap.xml
 const sitemapEntries = pages
@@ -178,10 +212,10 @@ writeOut(
   Cache-Control: public, max-age=31536000, immutable
 
 /samples/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=3600
 
 /styles.css
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=3600
 `
 );
 

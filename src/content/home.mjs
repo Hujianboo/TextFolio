@@ -84,7 +84,7 @@ const HOME_SCRIPT = `<script>
     titleEl.textContent = cfg.title;
     subEl.textContent = cfg.sub;
     dlBtn.href = cfg.href;
-    dlBtn.setAttribute('download', cfg.href.split('/').pop());
+    dlBtn.setAttribute('download', cfg.href.split('?')[0].split('/').pop());
     if (dlLabel) dlLabel.textContent = cfg.dlLabel;
     if (openTabBtn) openTabBtn.href = cfg.href;
     var tpl = document.getElementById(cfg.templateId);
