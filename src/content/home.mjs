@@ -18,6 +18,8 @@ const ICONS = {
   checkBox: `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m9 12.2 2 2 4.5-4.7" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   arrowRight: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>`,
   arrowDown: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>`,
+  eye: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>`,
+  download: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>`,
   eyeOff: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>`,
   hash: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>`,
   miniChat: `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.5 1.3 4.7 3.3 6.2L4 21l4.1-1.4c1.2.4 2.5.6 3.9.6 5.5 0 10-3.8 10-8.7S17.5 3 12 3z"/></svg>`,
@@ -41,6 +43,8 @@ const HOME_SCRIPT = `<script>
   var subEl = document.getElementById('dlg-sub');
   var bodyEl = document.getElementById('dlg-body');
   var dlBtn = document.getElementById('dlg-download');
+  var dlLabel = document.getElementById('dlg-download-label');
+  var openTabBtn = document.getElementById('dlg-open-tab');
   var closeBtn = document.getElementById('dlg-close');
 
   var SAMPLES = {
@@ -81,12 +85,14 @@ const HOME_SCRIPT = `<script>
     subEl.textContent = cfg.sub;
     dlBtn.href = cfg.href;
     dlBtn.setAttribute('download', cfg.href.split('/').pop());
-    dlBtn.textContent = cfg.dlLabel;
+    if (dlLabel) dlLabel.textContent = cfg.dlLabel;
+    if (openTabBtn) openTabBtn.href = cfg.href;
     var tpl = document.getElementById(cfg.templateId);
     bodyEl.innerHTML = tpl ? tpl.innerHTML : '';
     bodyEl.scrollTop = 0;
     if (typeof dialog.showModal === 'function') {
       dialog.showModal();
+      dialog.focus({ preventScroll: true });
     } else {
       window.open(cfg.href, '_blank', 'noopener');
     }
@@ -508,26 +514,26 @@ export function getHomePage() {
           <div class="format-card">
             <button type="button" class="format-paper-btn" data-open-sample="bubbles" aria-label="View Chat Bubbles sample PDF">
               <img src="/assets/sample-bubbles-p1.jpg" alt="Page 1 of TextFolio Chat Bubbles sample PDF showing timestamped messages and inline photo" width="960" height="1242" loading="lazy">
+              <span class="paper-hover-pill">${ICONS.eye}<span>Preview 2 pages</span></span>
             </button>
             <h3>Chat bubbles</h3>
             <p>Photos appear right in the chat with exact timestamps.</p>
             <div class="format-actions">
-              <button type="button" class="act-view" data-open-sample="bubbles">View PDF</button>
-              <span class="act-sep" aria-hidden="true">|</span>
-              <a class="act-dl" href="/samples/textfolio-sample-chat-bubbles.pdf" download="textfolio-sample-chat-bubbles.pdf">Download</a>
+              <button type="button" class="act-btn act-view" data-open-sample="bubbles">${ICONS.eye}<span>View PDF</span></button>
+              <a class="act-btn act-dl" href="/samples/textfolio-sample-chat-bubbles.pdf" download="textfolio-sample-chat-bubbles.pdf">${ICONS.download}<span>Download</span></a>
             </div>
           </div>
 
           <div class="format-card">
             <button type="button" class="format-paper-btn" data-open-sample="transcript" aria-label="View Numbered Legal Transcript sample PDF">
               <img src="/assets/sample-transcript-p1.jpg" alt="Page 1 of TextFolio Numbered Legal Transcript sample PDF showing 4-column indexed entries, Bates stamp, and Smart Redaction" width="960" height="1242" loading="lazy">
+              <span class="paper-hover-pill">${ICONS.eye}<span>Preview 2 pages</span></span>
             </button>
             <h3>Numbered transcript</h3>
             <p>Indexed 4-column rows, Bates numbers, redaction &amp; SHA&#8209;256.</p>
             <div class="format-actions">
-              <button type="button" class="act-view" data-open-sample="transcript">View PDF</button>
-              <span class="act-sep" aria-hidden="true">|</span>
-              <a class="act-dl" href="/samples/textfolio-sample-legal-transcript.pdf" download="textfolio-sample-legal-transcript.pdf">Download</a>
+              <button type="button" class="act-btn act-view" data-open-sample="transcript">${ICONS.eye}<span>View PDF</span></button>
+              <a class="act-btn act-dl" href="/samples/textfolio-sample-legal-transcript.pdf" download="textfolio-sample-legal-transcript.pdf">${ICONS.download}<span>Download</span></a>
             </div>
           </div>
         </div>
@@ -545,9 +551,8 @@ export function getHomePage() {
               </div>
             </div>
             <div class="format-actions">
-              <button type="button" class="act-view" data-open-sample="txt">View TXT</button>
-              <span class="act-sep" aria-hidden="true">|</span>
-              <a class="act-dl" href="/samples/textfolio-sample-messages.txt" download="textfolio-sample-messages.txt">Download</a>
+              <button type="button" class="act-btn compact act-view" data-open-sample="txt">${ICONS.eye}<span>View TXT</span></button>
+              <a class="act-btn compact act-dl" href="/samples/textfolio-sample-messages.txt" download="textfolio-sample-messages.txt">${ICONS.download}<span>Download</span></a>
             </div>
           </div>
 
@@ -563,9 +568,8 @@ export function getHomePage() {
               </div>
             </div>
             <div class="format-actions">
-              <button type="button" class="act-view" data-open-sample="csv">View CSV</button>
-              <span class="act-sep" aria-hidden="true">|</span>
-              <a class="act-dl" href="/samples/textfolio-sample-messages.csv" download="textfolio-sample-messages.csv">Download</a>
+              <button type="button" class="act-btn compact act-view" data-open-sample="csv">${ICONS.eye}<span>View CSV</span></button>
+              <a class="act-btn compact act-dl" href="/samples/textfolio-sample-messages.csv" download="textfolio-sample-messages.csv">${ICONS.download}<span>Download</span></a>
             </div>
           </div>
 
@@ -580,12 +584,12 @@ export function getHomePage() {
                 <p>Full transcript, original media attachments, and a local SHA&#8209;256 checksum manifest.</p>
               </div>
             </div>
-            <span class="format-row-meta">.zip + AirPrint</span>
+            <span class="format-row-pill">.zip + AirPrint</span>
           </div>
         </div>
       </div>
 
-      <dialog id="sample-dialog" class="sample-dialog" aria-labelledby="dlg-title">
+      <dialog id="sample-dialog" class="sample-dialog" tabindex="-1" aria-labelledby="dlg-title">
         <div class="dlg-head">
           <div>
             <h3 id="dlg-title" class="dlg-title">Sample Export</h3>
@@ -596,7 +600,10 @@ export function getHomePage() {
         <div id="dlg-body" class="dlg-body"></div>
         <div class="dlg-foot">
           <span class="dlg-foot-note">Real sample generated in TextFolio&rsquo;s US Letter export format.</span>
-          <a id="dlg-download" class="btn btn-primary" href="/samples/textfolio-sample-chat-bubbles.pdf" download>Download sample PDF</a>
+          <div class="dlg-foot-actions">
+            <a id="dlg-open-tab" class="act-btn act-dl" href="/samples/textfolio-sample-chat-bubbles.pdf" target="_blank" rel="noopener">Open raw file</a>
+            <a id="dlg-download" class="act-btn act-view" href="/samples/textfolio-sample-chat-bubbles.pdf" download>${ICONS.download}<span id="dlg-download-label">Download sample PDF</span></a>
+          </div>
         </div>
       </dialog>
 
