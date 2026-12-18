@@ -138,11 +138,10 @@ ${GUIDES.map((g) => `- [${g.title}](${SITE.url}/guides/${g.slug}): ${g.descripti
 `
 );
 
-// Cloudflare Workers Static Assets _redirects
+// Cloudflare Workers Static Assets _redirects (relative paths only)
 writeOut(
   "_redirects",
-  `https://www.textfolio.app/* https://textfolio.app/:splat 301
-/privacy-policy /privacy 301
+  `/privacy-policy /privacy 301
 /terms-of-service /terms 301
 `
 );
