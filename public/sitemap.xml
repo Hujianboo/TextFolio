@@ -50,4 +50,14 @@
     <lastmod>2026-12-18</lastmod>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://textfolio.app/zh/privacy</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://textfolio.app/zh/terms</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
 </urlset>

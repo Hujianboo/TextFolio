@@ -24,5 +24,7 @@
 
 ## Support & Legal
 - [Support & FAQ](https://textfolio.app/support)
-- [Privacy Policy](https://textfolio.app/privacy)
-- [Terms of Use](https://textfolio.app/terms)
+- [Privacy Policy (English)](https://textfolio.app/privacy)
+- [Terms of Service (English)](https://textfolio.app/terms)
+- [Privacy Policy (Chinese)](https://textfolio.app/zh/privacy)
+- [Terms of Use (Chinese)](https://textfolio.app/zh/terms)

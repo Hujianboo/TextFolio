@@ -4,7 +4,13 @@ import { fileURLToPath } from "node:url";
 import { SITE, renderPage } from "./layout.mjs";
 import { GUIDES, renderGuidePage } from "./content/guides.mjs";
 import { getHomePage, getGuidesIndexPage, get404Page } from "./content/home.mjs";
-import { getSupportPage, getPrivacyPage, getTermsPage } from "./content/legal.mjs";
+import {
+  getSupportPage,
+  getPrivacyPage,
+  getTermsPage,
+  getPrivacyZhPage,
+  getTermsZhPage,
+} from "./content/legal.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -54,6 +60,8 @@ const pages = [
   { file: "support/index.html", data: getSupportPage(), priority: "0.7" },
   { file: "privacy/index.html", data: getPrivacyPage(), priority: "0.5" },
   { file: "terms/index.html", data: getTermsPage(), priority: "0.5" },
+  { file: "zh/privacy/index.html", data: getPrivacyZhPage(), priority: "0.4" },
+  { file: "zh/terms/index.html", data: getTermsZhPage(), priority: "0.4" },
 ];
 
 for (const page of pages) {
@@ -133,8 +141,10 @@ ${GUIDES.map((g) => `- [${g.title}](${SITE.url}/guides/${g.slug}): ${g.descripti
 
 ## Support & Legal
 - [Support & FAQ](${SITE.url}/support)
-- [Privacy Policy](${SITE.url}/privacy)
-- [Terms of Use](${SITE.url}/terms)
+- [Privacy Policy (English)](${SITE.url}/privacy)
+- [Terms of Service (English)](${SITE.url}/terms)
+- [Privacy Policy (Chinese)](${SITE.url}/zh/privacy)
+- [Terms of Use (Chinese)](${SITE.url}/zh/terms)
 `
 );
 
@@ -143,6 +153,10 @@ writeOut(
   "_redirects",
   `/privacy-policy /privacy 301
 /terms-of-service /terms 301
+/terms-of-use /terms 301
+/zh/privacy-policy /zh/privacy 301
+/zh/terms-of-service /zh/terms 301
+/zh/terms-of-use /zh/terms 301
 `
 );
 

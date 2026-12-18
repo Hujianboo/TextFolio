@@ -392,7 +392,7 @@ export const GUIDES = [
 
 export function renderGuidePage(guide) {
   const canonical = `${SITE.url}/guides/${guide.slug}`;
-  const related = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 3);
+  const related = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 4);
 
   const schemas = [
     {
@@ -490,20 +490,20 @@ export function renderGuidePage(guide) {
   const body = `
     <section class="page-hero">
       <div class="prose-container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a> <span>/</span>
-          <a href="/guides">Guides</a> <span>/</span>
-          <span>${escapeHtml(guide.tag)}</span>
-        </nav>
+        <div class="page-hero-top">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span>/</span>
+            <a href="/guides">Guides</a> <span>/</span>
+            <span>${escapeHtml(guide.tag)}</span>
+          </nav>
+        </div>
         <span class="guide-tag">${escapeHtml(guide.tag)}</span>
         <h1>${escapeHtml(guide.title)}</h1>
         <p class="lead">${escapeHtml(guide.lead)}</p>
         <div class="article-meta">
-          <span>Updated ${SITE.updatedDisplay}</span>
-          <span>&middot;</span>
-          <span>${escapeHtml(guide.readTime)}</span>
-          <span>&middot;</span>
-          <span>By TextFolio Team</span>
+          <span class="meta-pill">Updated ${SITE.updatedDisplay}</span>
+          <span class="meta-pill">${escapeHtml(guide.readTime)}</span>
+          <span class="meta-pill">By TextFolio Team</span>
         </div>
       </div>
     </section>
@@ -515,9 +515,9 @@ export function renderGuidePage(guide) {
         <div class="guide-cta-box">
           <div>
             <h3>Try TextFolio on your iPhone</h3>
-            <p>Import and preview your chats for free — on-device, no account required. Unlock unlimited PDF, CSV, TXT, ZIP &amp; AirPrint export when you're ready.</p>
+            <p>Import and preview your chats for free — on-device, no account required. Unlock unlimited PDF, CSV, TXT, ZIP &amp; AirPrint export when you&rsquo;re ready.</p>
           </div>
-          <a class="btn btn-primary" href="${SITE.appStoreUrl}" target="_blank" rel="noopener">
+          <a class="btn btn-dark" href="${SITE.appStoreUrl}" target="_blank" rel="noopener">
             ${APPLE_SVG}
             <span>Download on App Store</span>
           </a>
@@ -527,7 +527,7 @@ export function renderGuidePage(guide) {
 
         <div class="related-guides">
           <h2>More Text Export Guides</h2>
-          <div class="grid-3" style="margin-top:16px;">
+          <div class="grid-2" style="margin-top:16px;">
             ${relatedHtml}
           </div>
         </div>
